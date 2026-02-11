@@ -381,8 +381,8 @@
 
       if (!isNaN(f) && !isNaN(m) && isNaN(a)) {
         accelToAnimate = f / m;
-        document.getElementByyId('in-accel').value = Math.round(accelToAnimate);
-        el.textContent = '✅ Aceleración = F / m = ' + f + ' / ' + m + ' = ' + Math.round(accelToAnimate) + ' m/s²';
+        document.getElementByyId('in-accel').value = accelToAnimate.toFixed(4);
+        el.textContent = '✅ Aceleración = F / m = ' + f + ' / ' + m + ' = ' + + accelToAnimate.toFixed(4) + ' m/s²';
       } else if (!isNaN(f) && isNaN(m) && !isNaN(a)) {
         accelToAnimate = a;
         const res = f / a;
@@ -391,7 +391,7 @@
       } else if (isNaN(f) && !isNaN(m) && !isNaN(a)) {
         accelToAnimate = a;
         const res = m * a;
-        document.getElementByyId('in-force').value = Math.round(res);
+        document.getElementByyId('in-force').value = res.toFixed(4);
         el.textContent = '✅ Fuerza = m × a = ' + m + ' × ' + a + ' = ' + res.toFixed(4) + ' N';
       } else {
         el.textContent = '⚠️ Deja uno de los campos vacío para calcularlo.';
